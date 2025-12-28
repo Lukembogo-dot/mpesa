@@ -1,0 +1,7 @@
+google-api-python-client
+python-dotenv
+pandas
+boto3
+requests
+flask
+flask-cors

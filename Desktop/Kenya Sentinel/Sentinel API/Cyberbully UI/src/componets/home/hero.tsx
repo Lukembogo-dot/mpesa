@@ -1,15 +1,42 @@
 import React, { useState } from "react";
+import Navbar from "../nav/navbar";
+import Footer from "../nav/footer";
+
 
 const Hero: React.FC = () => {
   const [videoId, setVideoId] = useState("");
 
-  const handleAnalyze = () => {
-    console.log("Analyzing video ID:", videoId);
+  const analyzeVideo = async (id: string) => {
+    // Replace with a real API call to your backend; this is a stubbed response.
+    // Example:
+    // const res = await fetch(`/api/analyze?videoId=${encodeURIComponent(id)}`);
+    // return await res.json();
+    return { success: true, videoId: id, analysis: { sentiment: "neutral" } };
+  };
+
+  const handleAnalyze = async () => {
+    if (!videoId) {
+      console.warn("No video ID provided");
+      return;
+    }
+    try {
+      const result = await analyzeVideo(videoId);
+      console.log("Analysis result:", result);
+    } catch (err) {
+      console.error("Analyze failed:", err);
+    }
   };
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-500 via-purple-600 to-red-500">
+    <>
+      <div className="relative z-20">
+        <Navbar />
+      </div>
+
+      <div className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-500 via-purple-600 to-red-500">
+      
       <div className="container px-6 py-20">
+      
         <div className="mx-auto w-full max-w-3xl">
           <div className="bg-white/10 backdrop-blur-md border border-white/5 rounded-2xl shadow-2xl p-8 md:p-12">
 
@@ -52,7 +79,10 @@ const Hero: React.FC = () => {
         </div>
       </div>
     </div>
-  );
+    < Footer/>
+  </>
+
+);
 };
 
 export default Hero;

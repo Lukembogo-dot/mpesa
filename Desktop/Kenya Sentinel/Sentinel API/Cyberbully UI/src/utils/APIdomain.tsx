@@ -1,0 +1,1 @@
+export const apidomain = import.meta.env.VITE_API_BASE_URL || "https://cyberbullying-dslu.onrender.com";
